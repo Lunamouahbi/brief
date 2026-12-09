@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zora Dankoor</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 2rem 1rem;
+      background: #8B84D7;
+      font-family: Georgia, serif;
+    }
+
+    main {
+      width: min(100%, 34rem);
+      display: grid;
+      justify-items: center;
+      gap: .25rem;
+    }
+
+    #intro {
+      width: 100%;
+      text-align: center;
+      color: #281d46;
+    }
+
+    #lieve, #zora {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      margin-inline: auto;
+    }
+
+    #zora {
+      width: min(80%, 280px);
+    }
+
+    #intro p {
+      margin: .75rem 0 0;
+      font-size: .95rem;
+      line-height: 1.5;
+    }
+
+    .brief-layout {
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fotobalk, .fotostrip {
+      display: none;
+    }
+
+    .envelop-scene {
+      width: 100%;
+      min-width: 0;
+      display: grid;
+      place-items: center;
+      container-type: inline-size;
+    }
+
+    #open-envelop, #brief {
+      grid-area: 1 / 1;
+    }
+
+    #open-envelop {
+      display: grid;
+      justify-items: center;
+      width: min(100%, 420px);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    #envelope {
+      display: block;
+      width: 80%;
+      height: auto;
+    }
+
+    #open-envelop[aria-disabled="true"] {
+      cursor: default;
+      animation: envelop-vervagen .18s ease .08s both;
+    }
+
+    #brief {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      min-width: 0;
+      border-radius: .35rem;
+      box-shadow: 0 16px 40px #44212b33;
+      transform-origin: top center;
+    }
+
+    #brief img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: inherit;
+    }
+
+    #open-envelop:focus-visible,
+    #brief:focus-visible {
+      outline: 3px solid #793547;
+      outline-offset: 4px;
+    }
+
+    #brief:not([hidden]) {
+      animation: brief-eruit .55s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    body.brief-geopend {
+      align-items: start;
+      padding-top: clamp(1.5rem, 6vh, 3.5rem);
+    }
+
+    .brief-geopend main {
+      width: min(100%, 58rem);
+    }
+
+    .brief-geopend .brief-layout {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 3.45fr) minmax(0, .8fr);
+      grid-template-areas:
+        "fotobalk fotobalk fotobalk"
+        "links    brief    rechts";
+      align-items: center;
+      gap: clamp(1rem, 3vw, 2rem);
+    }
+
+    .brief-geopend .envelop-scene {
+      grid-area: brief;
+    }
+
+    .brief-geopend .fotobalk {
+      grid-area: fotobalk;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: #211b24;
+      animation: fotos-verschijnen .45s ease both;
+    }
+
+    .fotobalk img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3.7 / 1;
+      object-fit: cover;
+    }
+
+    .brief-geopend .fotostrip {
+      display: block;
+      width: 100%;
+      height: auto;
+      animation: fotos-verschijnen .45s ease both;
+    }
+
+    .fotostrip-links {
+      grid-area: links;
+    }
+
+    .fotostrip-rechts {
+      grid-area: rechts;
+    }
+
+    @keyframes fotos-verschijnen {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes envelop-vervagen {
+      from { opacity: 1; }
+      to { opacity: 0; }
+    }
+
+    @keyframes brief-eruit {
+      from {
+        opacity: .8;
+        transform: translateY(min(28cqw, 100px)) scale(.48);
+        clip-path: inset(0 0 max(0px, calc(100% - 130px)));
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        clip-path: inset(0);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .brief-geopend .brief-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas:
+          "fotobalk fotobalk"
+          "brief    brief"
+          "links    rechts";
+        align-items: start;
+      }
+
+      .brief-geopend .fotostrip {
+        width: min(100%, 8rem);
+        justify-self: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #brief:not([hidden]),
+      #open-envelop[aria-disabled="true"],
+      .brief-geopend .fotobalk,
+      .brief-geopend .fotostrip {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="intro">
+      <img id="lieve" src="lieve.png" alt="Lieve">
+      <img id="zora" src="Zora.png" alt="Zora">
+      <p><br><br>Omdat we helaas niet bij elkaar zijn kan ik dus niet een brief in het echt afgeven dus daarom op deze manier :)<br><br></p>
+    </div>
+
+    <div class="brief-layout">
+      <div class="fotobalk">
+        <img src="rol1.png" alt="Onze eerste fotoreeks">
+        <img src="rol2.png" alt="Onze tweede fotoreeks">
+      </div>
+
+      <img class="fotostrip fotostrip-links" src="2pp.png" alt="Onze fotostrip">
+
+      <div class="envelop-scene">
+        <button
+          id="open-envelop"
+          type="button"
+          aria-label="Open je brief"
+          aria-controls="brief"
+          aria-expanded="false"
+        >
+          <img id="envelope" src="envelope.png" alt="">
+        </button>
+
+        <article id="brief" tabindex="-1" hidden>
+          <!-- Verander het nummer in 2 of 3 als je een andere scan wilt gebruiken. -->
+          <img src="Documentscan-3.png" alt="Handgeschreven brief van Luna aan Zora">
+        </article>
+      </div>
+
+      <img
+        class="fotostrip fotostrip-rechts"
+        src="ams.png"
+        alt="Onze fotostrip van SAIL Amsterdam 2025"
+      >
+    </div>
+  </main>
+
+  <script>
+    const intro = document.getElementById('intro');
+    const knop = document.getElementById('open-envelop');
+    const brief = document.getElementById('brief');
+
+    knop.addEventListener('click', async () => {
+      intro.hidden = true;
+      knop.setAttribute('aria-disabled', 'true');
+      knop.setAttribute('aria-expanded', 'true');
+      document.body.classList.add('brief-geopend');
+      brief.hidden = false;
+
+      const animaties = [...brief.getAnimations(), ...knop.getAnimations()];
+      await Promise.allSettled(animaties.map(animatie => animatie.finished));
+
+      knop.hidden = true;
+      brief.focus({ preventScroll: true });
+    }, { once: true });
+  </script>
+</body>
+</html>
